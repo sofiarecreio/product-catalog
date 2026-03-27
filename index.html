@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Produtos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="cabecalho">
+      <h1>Catálogo de Produtos</h1>
+      <p>Cadastre, visualize e acompanhe métricas do inventário em tempo real.</p>
+    </header>
+
+    <section class="painel formulario-section">
+      <h2>Novo produto</h2>
+
+      <form id="product-form" class="product-form">
+        <div class="campo">
+          <label for="name">Nome do produto</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Ex.: Mouse Gamer"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="category">Categoria</label>
+          <input
+            type="text"
+            id="category"
+            name="category"
+            placeholder="Ex.: Periféricos"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="price">Preço (R$)</label>
+          <input
+            type="number"
+            id="price"
+            name="price"
+            placeholder="Ex.: 199.90"
+            min="0.01"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Adicionar produto</button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="painel metricas-section">
+      <h2>Métricas do inventário</h2>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <span class="metric-label">Quantidade de produtos</span>
+          <strong id="total-items">0</strong>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Valor total</span>
+          <strong id="total-value">R$ 0,00</strong>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-label">Preço médio</span>
+          <strong id="average-price">R$ 0,00</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="painel lista-section">
+      <div class="lista-topo">
+        <h2>Produtos cadastrados</h2>
+      </div>
+
+      <!-- Área de injeção dinâmica -->
+      <div id="product-list" class="product-list" aria-live="polite">
+        <p class="empty-state">Nenhum produto cadastrado ainda.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
